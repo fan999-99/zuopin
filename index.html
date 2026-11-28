@@ -1974,13 +1974,13 @@ addEventListener('wheel', e => {
     if (hook.left.contains(e.target)){ hook.stepImg(e); return; }
     if (hook.right.contains(e.target)){ scrollOnly(e, hook.right.querySelector('.lines')); return; }
   }
+  const arcade = e.target.closest('.m-arcade'), arcadeScreen = arcade && arcade.querySelector('.screen-body');
+  if (arcadeScreen && arcadeScreen.scrollHeight > arcadeScreen.clientHeight + 8){ scrollOnly(e, arcadeScreen); return; }   // 两排卡带超出屏幕时只滚白框内沿（含卡带、预览、按钮上），滚到头也不换房间
   const work = e.target.closest('#detail .work');
   if (work && e.target.closest('.frame, img, video')){ S._card = work; cardWheel(e); return; }
   if (work && e.target.closest('figcaption')){ e.preventDefault(); return; }
   const letter = e.target.closest('.m-letter');
   if (letter){ scrollOnly(e, letter.closest('.sheet-body') || letter); return; }
-  const arcade = e.target.closest('.m-arcade'), arcadeScreen = arcade && arcade.querySelector('.screen-body');
-  if (arcadeScreen && arcadeScreen.scrollHeight > arcadeScreen.clientHeight + 8){ scrollOnly(e, arcadeScreen); return; }   // 两排卡带超出屏幕时只滚白框内沿，滚到头也不换房间
   if (e.target.closest('.sheet-body') && e.target.closest('.sheet-body').scrollHeight > e.target.closest('.sheet-body').clientHeight + 8
       && !e.target.closest('.book, .m-arcade, .m-line, .m-shelf, .m-light')){ scrollOnly(e, e.target.closest('.sheet-body')); return; }
   roomWheel(e);
